@@ -1,0 +1,1 @@
+function e(t){if(!t||typeof t!="string")return!1;const r=t.trim();if(!r)return!1;if(r.startsWith("/"))return!0;try{const n=new URL(r,window.location.origin);return n.protocol==="http:"||n.protocol==="https:"}catch{return!1}}function o(t){e(t)&&window.open(t,"_blank","noopener,noreferrer")}export{e as i,o};

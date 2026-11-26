@@ -7,7 +7,6 @@ services:
     runtime: go
     rootDir: Backend
     plan: free
-    region: frankfurt
     buildCommand: go mod tidy && go build -o bin/server .
     startCommand: ./bin/server
     healthCheckPath: /api/health

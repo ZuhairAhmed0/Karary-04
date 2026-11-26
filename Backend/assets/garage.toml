@@ -1,0 +1,28 @@
+# ==============================================================================
+# Garage Object Storage – Single-node configuration
+# Documentation: https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/
+# ==============================================================================
+
+# A random 16-byte hex string used to identify this node in the cluster.
+# Generate with: openssl rand -hex 16
+metadata_dir = "/var/lib/garage/meta"
+data_dir     = "/var/lib/garage/data"
+
+# Replication factor: 1 = single node (no redundancy), suitable for dev/staging.
+# Set to 3 for production clusters.
+replication_factor = 1
+
+# ── RPC (cluster communication) ───────────────────────────────────────────────
+rpc_bind_addr    = "[::]:3901"
+rpc_public_addr  = "garage:3901"
+
+# ── S3 API ────────────────────────────────────────────────────────────────────
+[s3_api]
+s3_region       = "garage"
+api_bind_addr   = "[::]:3900"
+# Root domain for virtual-host-style bucket addressing (optional for path-style)
+root_domain     = ".s3.garage.localhost"
+
+# ── Admin API ─────────────────────────────────────────────────────────────────
+[admin]
+api_bind_addr = "[::]:3903"

@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+Frontend/node_modules/
+
+# Build artifacts
+dist/
+Frontend/dist/
+Frontend/dist-ssr/
+bin/
+Backend/bin/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Environments and secrets (Keep examples only)
+.env
+.env.local
+.env.*.local
+Backend/.env
+Backend/.env.*
+Frontend/.env
+Frontend/.env.*
+!.env.example
+!Backend/.env.example
+!Backend/assets/.env.example
+!Frontend/.env.example
+
+# Logs, storage, and databases
+logs/
+Backend/logs/
+*.log
+data/
+Backend/data/
+*.db
+*.db-shm
+*.db-wal
+uploads/
+Backend/uploads/
+.scratch/
+Backend/.scratch/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.suo
+*.user

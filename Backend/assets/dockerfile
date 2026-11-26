@@ -1,0 +1,11 @@
+FROM golang:alpine AS builder
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /bin/karary ./main.go
+
+FROM gcr.io/distroless/base-debian13:latest
+COPY --from=builder /bin/karary /karary
+EXPOSE 8080
+ENTRYPOINT ["/karary"]

@@ -16,15 +16,15 @@ type User struct {
 	ID           string   `gorm:"primaryKey;type:text"`
 	FullName     string   `gorm:"default:''"`
 	FullNameEn   string   `gorm:"default:''"`
-	PasswordHash string   `gorm:"not null"`
+	PasswordHash string   `gorm:"default:''"`
 	Phone        string   `gorm:"default:''"`
 	Email        string   `gorm:"index;default:''"`
 	Department   string   `gorm:"default:''"`
 	UniversityID string   `gorm:"default:'KU'"`
 	CollegeID    string   `gorm:"index;default:''"`
-	Role         string   `gorm:"not null;default:''"`
-	Permissions  []string `gorm:"serializer:json;type:text;not null;default:'[]'"`
-	IsActive     bool     `gorm:"not null"`
+	Role         string   `gorm:"default:'student'"`
+	Permissions  []string `gorm:"serializer:json;type:text;default:'[]'"`
+	IsActive     bool     `gorm:"default:true"`
 	Otp          bool     `gorm:"default:false"`
 }
 

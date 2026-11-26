@@ -54,8 +54,29 @@ func InitDB(dsn string) error {
 	}
 	DB = db
 
+	// Schema isolation: allows sharing a single Postgres database with other apps without table collisions
+	schema := strings.TrimSpace(os.Getenv("DB_SCHEMA"))
+	if schema == "" {
+		schema = "karary"
+	}
+	if !strings.EqualFold(schema, "public") {
+		cleanSchema := strings.ReplaceAll(schema, "\"", "")
+		cleanSchema = strings.ReplaceAll(cleanSchema, ";", "")
+		cleanSchema = strings.ReplaceAll(cleanSchema, " ", "")
+		_ = db.Exec(fmt.Sprintf(`CREATE SCHEMA IF NOT EXISTS "%s"`, cleanSchema)).Error
+		_ = db.Exec(fmt.Sprintf(`SET search_path TO "%s", public`, cleanSchema)).Error
+	}
+
 	// Drop legacy unique index on users.email if it exists so optional/empty emails are allowed.
 	_ = db.Exec("DROP INDEX IF EXISTS idx_users_email").Error
+
+	// Pre-migration cleanup for existing shared databases (e.g. from previous projects):
+	_ = db.Exec("ALTER TABLE IF EXISTS users ADD COLUMN IF NOT EXISTS password_hash text DEFAULT ''").Error
+	_ = db.Exec("UPDATE users SET password_hash = '' WHERE password_hash IS NULL").Error
+	_ = db.Exec("ALTER TABLE IF EXISTS users ADD COLUMN IF NOT EXISTS is_active boolean DEFAULT true").Error
+	_ = db.Exec("UPDATE users SET is_active = true WHERE is_active IS NULL").Error
+	_ = db.Exec("ALTER TABLE IF EXISTS users ADD COLUMN IF NOT EXISTS role text DEFAULT 'student'").Error
+	_ = db.Exec("UPDATE users SET role = 'student' WHERE role IS NULL OR role = ''").Error
 
 	Tables := []any{
 		&College{},

@@ -3,9 +3,9 @@ node_modules/
 Frontend/node_modules/
 
 # Build artifacts
+dist/
 Frontend/dist/
 Frontend/dist-ssr/
-!Backend/app/server/dist/**
 bin/
 Backend/bin/
 *.exe

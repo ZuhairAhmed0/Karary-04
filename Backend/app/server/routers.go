@@ -28,9 +28,17 @@ func addRoutes(mux *http.ServeMux) {
 	}
 	mux.HandleFunc("GET /api/health", healthHandler)
 	mux.HandleFunc("GET /health", healthHandler)
-
-	// Static React Frontend & SPA fallback
-	registerFrontend(mux)
+	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/" {
+			http.NotFound(w, r)
+			return
+		}
+		_ = helpers.Encode(w, r, http.StatusOK, map[string]any{
+			"status":  "ok",
+			"service": "Karary University Portal API",
+			"version": "2.0.0",
+		})
+	})
 
 	// 1. Auth
 	mux.HandleFunc("POST /api/auth/login", auth.HandleLogin)

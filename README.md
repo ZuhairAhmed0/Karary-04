@@ -47,7 +47,7 @@
 - اضغط **New +** ثم **Web Service** واربط المستودع.
 - **Root Directory**: `Backend`
 - **Runtime**: `Go` (أو `Docker` مستخدماً `Dockerfile` الجاهز)
-- **Build Command**: `go build -o bin/server .`
+- **Build Command**: `go mod tidy && go build -o bin/server .`
 - **Start Command**: `./bin/server`
 - **Health Check Path**: `/api/health`
 - **Environment Variables**:
